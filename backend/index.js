@@ -19,7 +19,7 @@ const app = express();
 connectDB();
 connectCloudinary();
 
-const allowedOrigins =["http://localhost:5173"];
+const allowedOrigins = [/^http:\/\/localhost:\d+$/];
 
 // middlewares
 app.use(express.json());

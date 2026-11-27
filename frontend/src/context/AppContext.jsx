@@ -35,11 +35,12 @@ const AppContextProvider = ({ children })=>{
       if (data.success) {
         setUser(data.user);
         setCartItems(data.user.cart);
-      } else {
-        toast.error(data.message);
       }
+      // not logged in is a normal state, no error toast
     } catch (error) {
-      toast.error(error.message);
+      if (error.response?.status !== 401) {
+        toast.error(error.message);
+      }
     }
   };
     // fetch products

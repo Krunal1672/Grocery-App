@@ -14,6 +14,7 @@ const Cart = () => {
     setCartItems,
     axios,
     user, 
+    setShowUserLogin,
   } = useContext(AppContext);
   // state to store available in cart
   const[cartArray,setCartArray]=useState([]);
@@ -65,6 +66,10 @@ const Cart = () => {
   
   const placeOrder =async()=>{ 
     try {
+      if(!user){
+        toast.error("Please login to place order")
+        return setShowUserLogin(true)
+      }
       if(!selectedAddress){
         return toast.error("please select an address")
       }
@@ -194,7 +199,13 @@ const Cart = () => {
                                 : "No Address Found"}
                             </p>
                             <button
-                            onClick={() => setShowAddress(!showAddress)}
+                            onClick={() => {
+                              if(!user){
+                                toast.error("Please login first")
+                                return setShowUserLogin(true)
+                              }
+                              setShowAddress(!showAddress)
+                            }}
                             className="text-indigo-500 hover:underline cursor-pointer"
                             >
                             Change
